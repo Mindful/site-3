@@ -1,7 +1,6 @@
 {% extends "base.html" %}
-{% import "macros/blog.html" as blog_macros %}
 
 {% block content %}
   <a class="back" href="{{ blog }}">← {% if ja %}ブログ{% else %}Blog{% endif %}</a>
-  {{ blog_macros::post(post=page, lang=lang) }}
+  {{ <article post={page} lang={lang} /> }}
 {% endblock content %}

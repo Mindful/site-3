@@ -12,11 +12,11 @@ I work primarily in natural language processing (NLP) and backend development, w
 
 I am particularly interested in products or projects that aim to help language learners, but I have experience across a broad range of technologies in NLP, machine learning and software development. Please see my resume for details.
 
-{{ resume(url="https://mindful.github.io/resume/pdfs/resume-nopii-nouseja.pdf") }}
+{{ <resume url="https://mindful.github.io/resume/pdfs/resume-nopii-nouseja.pdf" lang={lang} /> }}
 
 ## Get in touch
 
 Please don't hesitate to [reach out](mailto:mindful.jt@gmail.com) if you have a project you think I might be able to help with! Invitations for research collaboration are welcome, and I also freelance as a technical consultant. Some of my past clients can be seen below.
 
-{{ clients() }}
+{{ <clients /> }}
 

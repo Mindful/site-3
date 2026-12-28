@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{% import "macros/blog.html" as blog_macros %}
 
 {% block content %}
   {% for post in paginator.pages %}
-    {{ blog_macros::post(post=post, lang=lang, linked=true) }}
+    {{ <article post={post} lang={lang} linked={true} /> }}
   {% endfor %}
   {% if paginator.previous or paginator.next %}
     <nav class="pagination" aria-label="{% if ja %}ページ選択{% else %}Pagination{% endif %}">

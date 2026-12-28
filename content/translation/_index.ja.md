@@ -10,4 +10,4 @@ description= "日英逐次通訳・技術翻訳"
 
 翻訳・通訳業務における経験は、下記の職務経歴書に記載しています。
 
-{{ resume(url="https://mindful.github.io/resume/pdfs/interpreter_resume-nopii-useja.pdf") }}
+{{ <resume url="https://mindful.github.io/resume/pdfs/interpreter_resume-nopii-useja.pdf" lang={lang} /> }}

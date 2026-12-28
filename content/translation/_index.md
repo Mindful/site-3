@@ -11,4 +11,4 @@ I can also translate documents, applications, and other text. My technical backg
 
 My relevant work experience can be seen in my translator/interpreter resume below.
 
-{{ resume(url="https://mindful.github.io/resume/pdfs/interpreter_resume-nopii-nouseja.pdf") }}
+{{ <resume url="https://mindful.github.io/resume/pdfs/interpreter_resume-nopii-nouseja.pdf" lang={lang} /> }}

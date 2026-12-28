@@ -18,8 +18,8 @@
 {% set home = get_url(path="@/_index.md", lang=lang) %}
 {% set translation = get_url(path="@/translation/_index.md", lang=lang) %}
 {% set blog = get_url(path="@/blog/_index.md", lang=lang) %}
-{% set alternate = document.translations | filter(attribute="lang", value=other) | first %}
-{% set description = document.description | default(value=default_description) %}
+{% set alternate = [tr.permalink for tr in document.translations if tr.lang == other] | first %}
+{% set description = document.description or default_description %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,8 +54,8 @@
     <nav aria-label="{% if ja %}メイン{% else %}Main{% endif %}">
       <a class="about" href="{{ home }}"{% if current_url == home %} aria-current="page"{% endif %}>{% if ja %}紹介{% else %}About{% endif %}</a>
       <a href="{{ translation }}"{% if current_url == translation %} aria-current="page"{% endif %}>{% if ja %}翻訳・通訳{% else %}Translation{% endif %}</a>
-      <a href="{{ blog }}"{% if current_url is starting_with(blog) %} aria-current="page"{% endif %}>{% if ja %}ブログ{% else %}Blog{% endif %}</a>
-      <a class="language" href="{% if alternate %}{{ alternate.permalink }}{% else %}{{ get_url(path='@/blog/_index.md', lang=other) }}{% endif %}" lang="{{ other }}">
+      <a href="{{ blog }}"{% if blog in current_url %} aria-current="page"{% endif %}>{% if ja %}ブログ{% else %}Blog{% endif %}</a>
+      <a class="language" href="{{ alternate or get_url(path='@/blog/_index.md', lang=other) }}" lang="{{ other }}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
         {% if ja %}English{% else %}日本語{% endif %}
       </a>

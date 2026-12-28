@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build with Zola 0.22.0
+      - name: Build with Zola 0.23.6
         env:
           env: prod
         run: |
-          curl -fsSL --retry 3 https://github.com/getzola/zola/releases/download/v0.22.0/zola-v0.22.0-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz
-          echo 'f1d491f8956b94384c27d75cb6b2bf60d3916d1ade9564bcbfe7c03f0258aebf  zola.tar.gz' | sha256sum --check
+          curl -fsSL --retry 3 https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz
+          echo '8f5132b3522412d04e395e0b25f6d68613ad272a873e54a2b3ebf664873024a4  zola.tar.gz' | sha256sum --check
           tar -xzf zola.tar.gz zola
           ./zola build
       - uses: actions/checkout@v4

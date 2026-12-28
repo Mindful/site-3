@@ -1,0 +1,24 @@
+{% component resume(url, lang) %}
+<div><a class="resume" href="{{ url }}" target="_blank" rel="noopener">{{ '職務経歴書' if lang == 'ja' else 'Resume' }}</a></div>
+{% endcomponent resume %}
+
+{% component clients() %}
+<div class="clients">
+  <a href="https://www.flag-pictures.co.jp"><img src="/images/logo_flag.svg" alt="FLAG"></a>
+  <a href="https://pangea.chat/"><img src="/images/logo_pangeachat.svg" alt="Pangea Chat"></a>
+  <a href="https://www.octanove.com/"><img src="/images/logo_octanove.svg" alt="Octanove"></a>
+</div>
+{% endcomponent clients %}
+
+{% component post_date(post, lang) %}
+  {% set format = '%Y年%-m月%-d日' if lang == 'ja' else '%b %-d, %Y' %}
+  <time datetime="{{ post.date }}">{{ post.date | date(format=format) }}</time>
+{% endcomponent post_date %}
+
+{% component article(post, lang, linked=false) %}
+  <article>
+    <h1>{% if linked %}<a href="{{ post.permalink }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</h1>
+    {{ <post_date post={post} lang={lang} /> }}
+    <div class="prose">{{ post.content | safe }}</div>
+  </article>
+{% endcomponent article %}

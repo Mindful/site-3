@@ -1,12 +1,11 @@
 {% extends "base.html" %}
-{% import "macros/blog.html" as blog_macros %}
 
 {% block content %}
   <h1>{% if ja %}ブログ{% else %}Blog{% endif %}</h1>
   <div class="posts">
     {% for post in section.pages %}
       <a href="{{ post.permalink }}">
-        {{ blog_macros::date(post=post, lang=lang) }}
+        {{ <post_date post={post} lang={lang} /> }}
         <span>{{ post.title }}</span>
       </a>
     {% endfor %}
