@@ -1,24 +1,14 @@
 {% extends "base.html" %}
-{% import "macros/blog.html" as blog %}
+{% import "macros/blog.html" as blog_macros %}
 
 {% block content %}
-<div>
-    {% for page in paginator.pages %}
-        <article>
-            {{ blog::post(page=page) }}
-        </article>
-    {% endfor %}
-</div>
-
-{% if paginator.next or paginator.previous %}
-<div class="flex justify-center mt-2 -mb-1">
-      {% if paginator.previous %}
-        <a class="bg-green text-white py-3 w-48 text-center" style="box-shadow: 0px 3px 10px 0px #4d4d4d;" href="{{ paginator.previous }}">‹ PREVIOUS</a>
-      {% endif %}
-      {% if paginator.next %}
-        <a class="bg-green text-white py-3 w-48 text-center" style="box-shadow: 0px 3px 10px 0px #4d4d4d;" href="{{ paginator.next }}">NEXT ›</a>
-      {% endif %}
-</div>
-{% endif %}
-
+  {% for post in paginator.pages %}
+    {{ blog_macros::post(post=post, lang=lang, linked=true) }}
+  {% endfor %}
+  {% if paginator.previous or paginator.next %}
+    <nav class="pagination" aria-label="{% if ja %}ページ選択{% else %}Pagination{% endif %}">
+      {% if paginator.previous %}<a href="{{ paginator.previous }}">← {% if ja %}前へ{% else %}Previous{% endif %}</a>{% endif %}
+      {% if paginator.next %}<a href="{{ paginator.next }}">{% if ja %}次へ{% else %}Next{% endif %} →</a>{% endif %}
+    </nav>
+  {% endif %}
 {% endblock content %}

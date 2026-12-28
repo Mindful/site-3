@@ -1,142 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="{{ lang }}">
-<head>
-	{% if section %}
-		{% set title = section.title %}
-		{% set description = section.description %}
-	{% else %}
-		{% set title = page.title %}
-		{% set description = page.description %}
-	{% endif %}
-
-	{% if lang == "ja" %}
-		{% set default_description = "自然言語処理、バックエンド開発、そしてちょっぴり言語学" %}
-		{% set image_alt = "ジョシュア・ターナーの個人サイト" %}
-	{% else %}
-		{% set default_description = "Natural language processing, backend development, and a smidge of linguistics" %}
-		{% set image_alt = "Joshua Tanner's personal site" %}
-	{% endif %}
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<link rel="stylesheet" href="{{ get_url(path="styles/styles.css")}}" />
-	<link rel="icon" type="image/x-icon" href="/images/favicon.png">
-	<meta charset="UTF-8">
-
-	<title>{{title}}</title>
-	<meta name="og:title" content="{{ title }}" />
-	<meta name="twitter:title" content="{{ title }}" />
-
-	<meta name="description" content="{{ description | default(value=default_description)}}" />
-  <meta name="og:description" content="{{ description | default(value=default_description)}}" />
- 	<meta name="twitter:description" content="{{ description | default(value=default_description)}}" />
-
- 	<meta property="og:url" content="{{ current_url | safe }}" />
- 	<meta property="og:type" content="website" />
- 	<meta property="og:site_name" content="Joshua Tanner" />
-
- 	<meta property="og:image" content="/images/face.png" />
-	<meta property="og:image:alt" content="{{ image_alt }}" />
-
-<meta name="twitter:image" content="/images/face.png" />
-<meta name="twitter:image:alt" content="{{ image_alt }}" />
-</head>
-
-{% if get_env(name="env", default="dev") == "prod" %}
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWSN122JK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DNWSN122JK');
-</script>
+{% set ja = lang == "ja" %}
+{% if page %}
+  {% set document = page %}
+{% else %}
+  {% set document = section %}
 {% endif %}
-
-<main>
-	<nav class="flex bg-green p-0 h-16" style="box-shadow: 0px 3px 10px 0px #4d4d4d;">
-		<div class="flex items-center flex-shrink-0 text-white mr-6 ml-6">
-			<!-- Replace LangLink with a tag -->
-			<a href="{{ get_url(path="@/_index.md", lang=lang) }}" class="text-white"><span>Joshua Tanner</span></a>
-		</div>
-		<div style="border-left: 1px solid white; height: 100%;" class="mr-6"></div>
-
-		<div class="flex w-full items-center text-white">
-
-			<div class="hidden sm:flex">
-				<a href='{{ get_url(path="@/translation/_index.md", lang=lang) }}' class="text-white mr-4">TRANSLATION</a>
-				<a href='{{ get_url(path="@/blog/_index.md", lang=lang) }}' class="text-white">BLOG</a>
-			</div>
-
-			<div class="relative content-center -ml-4 sm:hidden">
-				<input type="checkbox" id="sortbox" class="toggler"/>
-				<div class="hamburger"><div></div></div>
-
-				<div id="sortboxmenu" class="absolute mt-2 right-1 top-full min-w-max shadow rounded hidden bg-gray-300 border border-gray-400 transition delay-75 ease-in-out z-10">
-					<ul class="block text-right text-gray-900">
-						<li><a href='{{ get_url(path="@/translation/_index.md", lang=lang) }}' class="block px-3 py-2 bg-green text-white">TRANSLATION</a></li>
-						<li><a href='{{ get_url(path="@/blog/_index.md", lang=lang) }}' class="block px-3 py-2 bg-green text-white">BLOG</a></li>
-					</ul>
-				</div>
-			</div>
-
-			{% if lang == "en" %}
-				<!-- If the current page is in English, show link to Japanese. Delete "//" from URLS -->
-				{% set target_path = get_url(path=current_path, lang="ja") | replace(from='ja//', to='ja/') %}
-				<a href="{{ target_path }}" class="absolute md:right-8 right-4">日本語</a>
-			{% else %}
-				{% if section %}
-					{% set base_path = section.path | replace(from='/' ~ lang ~ '/', to='') %}
-				{% else %}
-					{% set base_path = page.path | replace(from='/' ~ lang ~ '/', to='') %}
-				{% endif %}
-				<!-- If the current page is in Japanese, show link to English -->
-				<a href="{{ get_url(path=base_path) }}" class="absolute md:right-8 right-4">English</a>
-			{% endif %}
-
-		</div>
-	</nav>
-
-	<body>
-
-		<div class="flex md:flex-row flex-col px-5 md:pr-0 items-center md:items-start">
-			<div class="flex m-10 w-full flex-col">
-				{% block content %}
-				<div class="flex flex-col p-8 sm:p-14 bg-white shadowed w-full">
-
-					{% block box_content %}
-					{% endblock box_content %}
-
-				</div>
-				{% endblock content %}
-			</div>
-
-
-
-			{% block sidebar %}
-			<div class="flex flex-row md:flex-col md:shrink-[0.15] bg-transparent md:h-full md:mr-5 md:mt-10 bg-transparent md:py-0 -my-5 space-x-8 md:space-x-0">
-				<a href="https://github.com/Mindful">
-					<img src="/images/social-github.svg" alt="github" class="w-auto h-auto md:w-2/3 md:h-2/3 pt-2 pb-2"/>
-				</a>
-				<a href="https://www.linkedin.com/in/joshuatanner2">
-					<img src="/images/social-linkedin.svg" alt="linkedin" class="w-auto h-auto md:w-2/3 md:h-2/3 pt-2 pb-2"/>
-				</a>
-				<a href="https://scholar.google.com/citations?user=OqYthY0AAAAJ&h">
-					<img src="/images/social-scholar.svg" alt="google scholar" class="w-auto h-auto md:w-2/3 md:h-2/3 pt-2 pb-2"/>
-				</a>
-				<a href="https://stackexchange.com/users/5319885/mindful">
-					<img src="/images/social-se.svg" alt="stack exchange" class="w-auto h-auto md:w-2/3 md:h-2/3 pt-2 pb-2"/>
-				</a>
-				<a href="https://twitter.com/mindful_jt">
-					<img src="/images/social-twitter.svg" alt="twitter" class="w-auto h-auto md:w-2/3 md:h-2/3 pt-2 pb-2"/>
-				</a>
-				<a href="mailto:mindful.jt@gmail.com">
-					<img src="/images/social-email.svg" alt="email" class="w-auto h-auto md:w-2/3 md:h-2/3 pt-2 pb-2"/>
-				</a>
-			</div>
-			{% endblock sidebar %}
-
-		</div>
-
-	</body>
-</main>
+{% if ja %}
+  {% set other = "en" %}
+  {% set default_description = "自然言語処理、バックエンド開発、そしてちょっぴり言語学" %}
+  {% set image_alt = "ジョシュア・ターナーの個人サイト" %}
+{% else %}
+  {% set other = "ja" %}
+  {% set default_description = "Natural language processing, backend development, and a smidge of linguistics" %}
+  {% set image_alt = "Joshua Tanner's personal site" %}
+{% endif %}
+{% set home = get_url(path="@/_index.md", lang=lang) %}
+{% set translation = get_url(path="@/translation/_index.md", lang=lang) %}
+{% set blog = get_url(path="@/blog/_index.md", lang=lang) %}
+{% set alternate = document.translations | filter(attribute="lang", value=other) | first %}
+{% set description = document.description | default(value=default_description) %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ document.title }}</title>
+  <link rel="stylesheet" href="{{ get_url(path='styles/styles.css', cachebust=true) }}">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="description" content="{{ description }}">
+  <meta property="og:title" content="{{ document.title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ current_url | safe }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Joshua Tanner">
+  <meta property="og:image" content="{{ get_url(path='images/face.png') }}">
+  <meta property="og:image:alt" content="{{ image_alt }}">
+  <meta name="twitter:title" content="{{ document.title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ get_url(path='images/face.png') }}">
+  <meta name="twitter:image:alt" content="{{ image_alt }}">
+  {% if get_env(name="env", default="dev") == "prod" %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNWSN122JK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNWSN122JK');
+  </script>
+  {% endif %}
+</head>
+<body>
+  <header>
+    <a class="brand" href="{{ home }}"><img src="/images/face.png" alt="" width="46" height="46">Joshua Tanner</a>
+    <nav aria-label="{% if ja %}メイン{% else %}Main{% endif %}">
+      <a class="about" href="{{ home }}"{% if current_url == home %} aria-current="page"{% endif %}>{% if ja %}紹介{% else %}About{% endif %}</a>
+      <a href="{{ translation }}"{% if current_url == translation %} aria-current="page"{% endif %}>{% if ja %}翻訳・通訳{% else %}Translation{% endif %}</a>
+      <a href="{{ blog }}"{% if current_url is starting_with(blog) %} aria-current="page"{% endif %}>{% if ja %}ブログ{% else %}Blog{% endif %}</a>
+      <a class="language" href="{% if alternate %}{{ alternate.permalink }}{% else %}{{ get_url(path='@/blog/_index.md', lang=other) }}{% endif %}" lang="{{ other }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
+        {% if ja %}English{% else %}日本語{% endif %}
+      </a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main>{% block content %}{% endblock content %}</main>
+    <aside aria-label="{% if ja %}外部リンク{% else %}Social links{% endif %}">
+      <a href="https://github.com/Mindful" title="GitHub"><img src="/images/social-github.svg" alt="GitHub"></a>
+      <a href="https://www.linkedin.com/in/joshuatanner2" title="LinkedIn"><img src="/images/social-linkedin.svg" alt="LinkedIn"></a>
+      <a href="https://scholar.google.com/citations?user=OqYthY0AAAAJ" title="Google Scholar"><img src="/images/social-scholar.svg" alt="Google Scholar"></a>
+      <a href="https://stackexchange.com/users/5319885/mindful" title="Stack Exchange"><img src="/images/social-se.svg" alt="Stack Exchange"></a>
+      <a href="https://twitter.com/mindful_jt" title="Twitter"><img src="/images/social-twitter.svg" alt="Twitter"></a>
+      <a href="mailto:mindful.jt@gmail.com" title="Email"><img src="/images/social-email.svg" alt="Email"></a>
+    </aside>
+  </div>
+</body>
 </html>

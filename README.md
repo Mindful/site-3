@@ -1,17 +1,9 @@
-# Personal Site
+# Personal site
 
+Install [Zola 0.22.0](https://github.com/getzola/zola/releases/tag/v0.22.0), then run `zola serve` and open http://127.0.0.1:1111/. Edit the CSS directly in `static/styles/styles.css`.
 
-## Development
-
-1. [Install Zola](https://www.getzola.org/documentation/getting-started/installation/)
-2. [Install Tailwind CLI](https://tailwindcss.com/blog/standalone-cli)
-
-To test site:
-```shell
-./tailwindcss -i styles/styles.css -o static/styles/styles.css && zola serve
-```
-
+Run `zola check --skip-external-links` to check the content and `zola build` to render the site into `public/`. Pushes to `main` build with `env=prod` (enabling analytics) and publish the output to `gh-pages`.
 
 ## Math
 
-For simple equations, [this site](https://viereck.ch/latex-to-svg/) does conversions. 
+For simple equations, [this site](https://viereck.ch/latex-to-svg/) does conversions.
