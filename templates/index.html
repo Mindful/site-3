@@ -1,5 +1,52 @@
 {% extends "base.html" %}
 
 {% block content %}
+  <img class="portrait" src="/images/profile.jpg" width="124" height="124" alt="Joshua Tanner">
   {{ section.content | safe }}
+
+  <section id="papers">
+    <h2>{% if ja %}主な論文{% else %}Selected publications{% endif %}</h2>
+    <a class="paper" lang="en" href="https://arxiv.org/abs/2601.01842">
+      <small>TACL · forthcoming</small>
+      <span>
+        <strong>Towards Automated Lexicography: Generating and Evaluating Definitions for Learner's Dictionaries</strong>
+        <span class="authors">Y Ide, A Nohejl, <b>J Tanner</b>, H Yanaka, C Lindsay, T Watanabe</span>
+      </span>
+    </a>
+    <a class="paper" lang="en" href="https://aclanthology.org/2025.acl-long.1311/">
+      <small>ACL 2025</small>
+      <span>
+        <strong>CoAM: Corpus of All-Type Multiword Expressions</strong>
+        <span class="authors">Y Ide, <b>J Tanner</b>, A Nohejl, J Hoffman, J Vasselli, H Kamigaito, T Watanabe</span>
+      </span>
+    </a>
+    <a class="paper" lang="en" href="https://aclanthology.org/2025.coling-main.232/">
+      <small>COLING 2025</small>
+      <span>
+        <strong>Context-Informed Machine Translation of Manga using Multimodal Large Language Models</strong>
+        <span class="authors">P Lippmann, K Skublicki, <b>J Tanner</b>, S Ishiwatari, J Yang</span>
+      </span>
+    </a>
+    <a class="paper" lang="en" href="https://aclanthology.org/2024.lrec-main.1147/">
+      <small>LREC-COLING 2024</small>
+      <span>
+        <strong>Project MOSLA: Recording Every Moment of Second Language Acquisition</strong>
+        <span class="authors">M. Hagiwara, <b>J Tanner</b></span>
+      </span>
+    </a>
+    <a class="paper" lang="en" href="https://aclanthology.org/2024.lrec-main.1505/">
+      <small>LREC-COLING 2024</small>
+      <span>
+        <strong>Utilizing Longer Context than Speech Bubbles in Automated Manga Translation</strong>
+        <span class="authors">H Kaino, S Sugihara, T Kajiwara, T Ninomiya, <b>J Tanner</b> and S Ishiwatari</span>
+      </span>
+    </a>
+    <a class="paper" lang="en" href="https://aclanthology.org/2023.findings-emnlp.14/">
+      <small>Findings of EMNLP 2023</small>
+      <span>
+        <strong>MWE as WSD: Solving Multiword Expression Identification with Word Sense Disambiguation</strong>
+        <span class="authors"><b>J Tanner</b>, J Hoffman</span>
+      </span>
+    </a>
+  </section>
 {% endblock content %}

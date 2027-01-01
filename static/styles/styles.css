@@ -92,8 +92,7 @@ h1, h2 { color: var(--green); font: 500 clamp(38px, 4.3vw, 52px)/1.13 var(--disp
 html:lang(ja) main > h1 { font-size: clamp(24px, 3.1vw, 38px); line-height: 1.48; }
 h1 + p { margin-top: 20px; }
 h2 { font-size: 25px; font-weight: 520; letter-spacing: -.035em; margin-bottom: 14px; }
-main > h2 { margin-top: 37px; padding-top: 32px; border-top: 1px solid #d6e1da; }
-.interpreting { width: 100%; border-radius: 6px; margin: 42px 0 30px; }
+.interpreting { width: min(100%, 540px); border-radius: 6px; margin: 32px auto 26px; }
 .resume {
   width: fit-content;
   min-height: 36px;
@@ -106,9 +105,17 @@ main > h2 { margin-top: 37px; padding-top: 32px; border-top: 1px solid #d6e1da; 
 }
 .resume:hover { border-color: currentColor; }
 .resume::after, .posts a::after { content: '↗'; color: var(--green); font: 18px var(--sans); align-self: center; }
-.clients { gap: clamp(18px, 3vw, 34px); margin-top: 21px; }
+/* Homepage */
+main:has(> .portrait) { padding-block: clamp(30px, 4vw, 52px); }
+.portrait { float: right; width: 124px; border-radius: 50%; margin: 0 0 10px 26px; }
+.portrait + h1 + p { margin-top: 18px; }
+html:lang(ja) .portrait + h1 { font-size: clamp(21px, 3vw, 34px); line-height: 1.45; }
+main > h2, #papers { margin-top: 32px; padding-top: 28px; border-top: 1px solid #d6e1da; }
+.caption, .paper small { color: var(--green); font: 13px/1.5 var(--mono); letter-spacing: -.025em; }
+.caption { display: block; margin-top: 18px; }
+.clients { gap: clamp(18px, 3vw, 34px); margin-top: 14px; }
 .clients a {
-  width: clamp(56px, 7vw, 72px);
+  width: 58px;
   aspect-ratio: 1;
   mix-blend-mode: multiply;
   filter: saturate(.68);
@@ -116,6 +123,26 @@ main > h2 { margin-top: 37px; padding-top: 32px; border-top: 1px solid #d6e1da; 
 }
 .clients a:hover, .clients a:focus-visible { filter: none; opacity: 1; }
 .clients img { width: 100%; height: 100%; object-fit: contain; }
+
+#papers h2 { margin-bottom: 10px; }
+.paper {
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+}
+.paper + .paper { border-top: 1px solid #e2eae4; }
+.paper strong {
+  display: block;
+  font: 540 17px/1.38 var(--sans);
+  color: var(--ink);
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+.paper:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.authors { display: block; margin-top: 4px; font: 14px/1.55 var(--sans); color: #50665d; text-wrap: pretty; }
+.authors b { color: var(--ink); }
 
 /* Blog index and articles */
 .posts { margin-top: 44px; border-top: 1px solid var(--rule); }
@@ -168,6 +195,14 @@ article h1 { color: var(--ink); margin: 30px 0 20px; font-size: clamp(29px, 3.6v
   .posts a { grid-template-columns: 1fr auto; gap: 12px 16px; }
   .posts time { grid-column: span 2; }
 }
+@media (max-width: 760px) {
+  .portrait { width: 19%; margin-left: 12px; }
+  .portrait + h1 { font-size: clamp(22px, 6.1vw, 38px); }
+  html:lang(ja) .portrait + h1 { font-size: 4.25vw; }
+  main > h2, #papers h2 { font-size: 22px; }
+  .paper { display: flex; flex-direction: column; gap: 5px; }
+  .paper strong { font-size: 16px; }
+}
 @media (max-width: 650px) {
   :root { --gutter: 4vw; }
   body { font-size: 16px; }
@@ -181,7 +216,6 @@ article h1 { color: var(--ink); margin: 30px 0 20px; font-size: clamp(29px, 3.6v
   h1 { font-size: clamp(27px, 8.25vw, 43px); }
   html:lang(ja) main > h1 { font-size: 5.4vw; }
   h1 + p { margin-top: 16px; }
-  main > h2 { margin-top: 27px; padding-top: 25px; }
   .interpreting { margin: 30px 0 22px; }
   .posts { margin-top: 30px; }
 }
